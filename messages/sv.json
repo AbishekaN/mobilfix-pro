@@ -1,0 +1,26 @@
+{
+  "metadata": {
+    "title": "MobilFix Pro",
+    "description": "Mobiltillbehör, reservdelar och mobilreparationer i Borlänge med leverans i hela Sverige."
+  },
+  "navigation": {
+    "home": "Hem",
+    "language": "Språk",
+    "switchToEnglish": "Byt till engelska",
+    "switchToSwedish": "Byt till svenska"
+  },
+  "home": {
+    "heading": "Din mobil. Vår expertis.",
+    "description": "Mobiltillbehör, reservdelar och mobilreparationer i Borlänge med leverans i hela Sverige.",
+    "accessoriesTitle": "Mobiltillbehör",
+    "accessoriesDescription": "Tillbehör för vardagen och din mobil.",
+    "partsTitle": "Reservdelar",
+    "partsDescription": "Komponenter för mobilreparation.",
+    "repairsTitle": "Mobilreparationer",
+    "repairsDescription": "Reparationstjänster för mobila enheter.",
+    "notFoundTitle": "Sidan kunde inte hittas",
+    "notFoundDescription": "Kontrollera adressen eller återgå till startsidan.",
+    "backHome": "Till startsidan"
+  },
+  "footer": "MobilFix Pro"
+}
