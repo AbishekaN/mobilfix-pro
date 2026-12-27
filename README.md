@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MobilFix Pro
 
-## Getting Started
+Foundation for a scalable, bilingual e-commerce and repair-service platform for a Swedish mobile accessories and repair business in Borlänge.
 
-First, run the development server:
+## Technology stack
 
-```bash
+- Next.js 16 App Router
+- React 19 and TypeScript
+- Tailwind CSS 4
+- next-intl
+- Motion
+- Lucide React
+- Zod
+
+## Implemented in Phase 1
+
+- Locale routes (`/sv` and `/en`) with Swedish default redirect
+- Localised temporary landing page and not-found experience
+- Shared brand design tokens and responsive components
+- Basic security headers and environment-template handling
+- Original responsive SVG favicon and text logo
+- Foundation architecture and documentation
+
+## Planned
+
+Product catalogue, cart, wishlist, authentication, checkout, repairs, preorders, chatbot and administration are intentionally not implemented in this phase.
+
+## Getting started
+
+```text
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Commands
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```text
+npm run lint
+npm run build
+npm start
+```
 
-## Learn More
+## Environment
 
-To learn more about Next.js, take a look at the following resources:
+Copy `.env.example` to `.env.local`. `NEXT_PUBLIC_SITE_URL` is the public, browser-safe canonical site URL. Never place secrets in `NEXT_PUBLIC_*` variables.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Internationalisation
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Translations live in `messages/sv.json` and `messages/en.json`. Routes are locale-prefixed and next-intl supplies server and client locale context. Customer-facing copy should be added to both files with matching keys.
 
-## Deploy on Vercel
+## Security
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The foundation adds common response headers and avoids public secret variables. Security configuration is not a claim of complete security; authentication, authorization, server-only secrets and production policies require threat modelling and testing.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Roadmap
+
+1. Foundation and design system
+2. Product and repair-service catalogue
+3. Cart and wishlist
+4. Authentication and account areas
+5. Checkout and payment integration
+6. Database, administration and chatbot integrations

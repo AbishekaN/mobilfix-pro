@@ -1,0 +1,26 @@
+{
+  "metadata": {
+    "title": "MobilFix Pro",
+    "description": "Mobile accessories, spare parts and phone repairs in Borlänge, with nationwide delivery across Sweden."
+  },
+  "navigation": {
+    "home": "Home",
+    "language": "Language",
+    "switchToEnglish": "Switch to English",
+    "switchToSwedish": "Switch to Swedish"
+  },
+  "home": {
+    "heading": "Your phone. Our expertise.",
+    "description": "Mobile accessories, spare parts and phone repairs in Borlänge, with nationwide delivery across Sweden.",
+    "accessoriesTitle": "Mobile Accessories",
+    "accessoriesDescription": "Accessories for everyday use and your phone.",
+    "partsTitle": "Spare Parts",
+    "partsDescription": "Components for mobile repairs.",
+    "repairsTitle": "Mobile Repairs",
+    "repairsDescription": "Repair services for mobile devices.",
+    "notFoundTitle": "Page not found",
+    "notFoundDescription": "Check the address or return to the homepage.",
+    "backHome": "Back to homepage"
+  },
+  "footer": "MobilFix Pro"
+}
