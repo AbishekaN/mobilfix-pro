@@ -22,5 +22,41 @@
     "notFoundDescription": "Check the address or return to the homepage.",
     "backHome": "Back to homepage"
   },
-  "footer": "MobilFix Pro"
+  "footer": "MobilFix Pro",
+  "store": {
+    "announcement": "Nationwide delivery in Sweden · Phone repairs in Borlänge · Spare parts and accessories",
+    "menu": "Open menu",
+    "close": "Close menu",
+    "searchPlaceholder": "Search products, brands and categories",
+    "wishlist": "Wishlist",
+    "cart": "Shopping cart",
+    "categories": "Product categories",
+    "allProducts": "All Products",
+    "phoneCases": "Phone Cases",
+    "screenProtectors": "Screen Protectors",
+    "batteries": "Batteries",
+    "displays": "Displays",
+    "chargers": "Chargers",
+    "cables": "Cables",
+    "spareParts": "Spare Parts",
+    "repairs": "Repairs"
+  },
+  "storefront": {
+    "chargingEyebrow": "Charging",
+    "heroChargingTitle": "Fast charging. More freedom.",
+    "shopChargers": "Shop chargers",
+    "heroPartsTitle": "Give your phone a new life.",
+    "exploreParts": "Explore spare parts",
+    "heroProtectionTitle": "Protect what matters most.",
+    "shopProtection": "Shop protection",
+    "shopCategory": "Shop by category",
+    "featured": "Featured products",
+    "viewAll": "View all",
+    "chargingEssentials": "Charging essentials",
+    "protection": "Screen and phone protection",
+    "shopNow": "Shop now",
+    "repairEyebrow": "Phone repair",
+    "repairTitle": "Does your phone need repairing?",
+    "repairLink": "Explore repairs"
+  }
 }

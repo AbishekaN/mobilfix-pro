@@ -22,5 +22,41 @@
     "notFoundDescription": "Kontrollera adressen eller återgå till startsidan.",
     "backHome": "Till startsidan"
   },
-  "footer": "MobilFix Pro"
+  "footer": "MobilFix Pro",
+  "store": {
+    "announcement": "Leverans i hela Sverige · Mobilreparation i Borlänge · Reservdelar och tillbehör",
+    "menu": "Öppna meny",
+    "close": "Stäng meny",
+    "searchPlaceholder": "Sök produkter, märken och kategorier",
+    "wishlist": "Önskelista",
+    "cart": "Varukorg",
+    "categories": "Produktkategorier",
+    "allProducts": "Alla produkter",
+    "phoneCases": "Mobilskal",
+    "screenProtectors": "Skärmskydd",
+    "batteries": "Batterier",
+    "displays": "Skärmar",
+    "chargers": "Laddare",
+    "cables": "Kablar",
+    "spareParts": "Reservdelar",
+    "repairs": "Reparation"
+  },
+  "storefront": {
+    "chargingEyebrow": "Laddning",
+    "heroChargingTitle": "Snabb laddning. Mer frihet.",
+    "shopChargers": "Handla laddare",
+    "heroPartsTitle": "Ge din mobil nytt liv.",
+    "exploreParts": "Utforska reservdelar",
+    "heroProtectionTitle": "Skydda det som betyder mest.",
+    "shopProtection": "Handla mobilskydd",
+    "shopCategory": "Handla efter kategori",
+    "featured": "Utvalda produkter",
+    "viewAll": "Visa alla",
+    "chargingEssentials": "Laddningstillbehör",
+    "protection": "Skärm- och mobilskydd",
+    "shopNow": "Handla nu",
+    "repairEyebrow": "Mobilreparation",
+    "repairTitle": "Behöver din mobil repareras?",
+    "repairLink": "Utforska reparation"
+  }
 }
