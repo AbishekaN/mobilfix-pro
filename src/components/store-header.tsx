@@ -71,11 +71,11 @@ function HeaderContent() {
             </form>
             <div className="flex items-center justify-end gap-1">
               <div className="hidden xl:block"><LanguageSwitcher /></div>
-              <button type="button" aria-label={t("wishlist")} onClick={() => setPanel("wishlist")} className="relative grid h-11 w-11 place-items-center">
+              <button type="button" aria-label={t("wishlist")} onClick={() => router.push("/wishlist")} className="relative grid h-11 w-11 place-items-center">
                 <Heart />
                 {wishlist.length > 0 && <span className="absolute right-0 top-0 rounded-full bg-brand-orange px-1.5 text-xs text-white">{wishlist.length}</span>}
               </button>
-              <button type="button" aria-label={t("cart")} onClick={() => setPanel("cart")} className="relative grid h-11 w-11 place-items-center">
+              <button type="button" aria-label={t("cart")} onClick={() => router.push("/cart")} className="relative grid h-11 w-11 place-items-center">
                 <ShoppingCart />
                 {cartCount > 0 && <span className="absolute right-0 top-0 rounded-full bg-brand-orange px-1.5 text-xs text-white">{cartCount}</span>}
               </button>

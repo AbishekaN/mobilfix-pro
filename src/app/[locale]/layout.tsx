@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import type { Metadata, Viewport } from "next";
 import { routing } from "@/i18n/routing";
 import { StoreProvider } from "@/features/cart/store-provider";
+import { StoreFooter } from "@/components/store-footer";
 import "../globals.css";
 
 const inter = Inter({
@@ -48,7 +49,10 @@ export default async function LocaleLayout({ children, params }: Props) {
     <html lang={locale} className={`${inter.variable} ${manrope.variable}`}>
       <body>
         <NextIntlClientProvider messages={messages}>
-          <StoreProvider>{children}</StoreProvider>
+          <StoreProvider>
+            {children}
+            <StoreFooter />
+          </StoreProvider>
         </NextIntlClientProvider>
       </body>
     </html>
