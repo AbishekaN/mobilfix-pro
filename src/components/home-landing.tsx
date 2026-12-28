@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { StoreHeader } from "./store-header";
 import { categories, products } from "@/data/catalogue";
+import { phoneBrands } from "@/data/devices";
 import { ProductCard } from "./product-card";
 
 export function HomeLanding() {
@@ -13,16 +14,34 @@ export function HomeLanding() {
   const featured = products.filter((product) => product.featured).slice(0, 10);
   const [brand, setBrand] = useState("");
   const [model, setModel] = useState("");
-  const deviceModels: Record<string, string[]> = {
-    Apple: ["iPhone 15", "iPhone 13"],
-    Samsung: ["Galaxy S24"],
-    Google: ["Pixel 8"],
-    Xiaomi: ["13"],
-    OnePlus: ["12"],
-    Sony: ["Xperia 1 V"],
-    Motorola: ["Edge"],
-    Huawei: ["P-series"],
-  };
+  const [devicePreferencesRestored, setDevicePreferencesRestored] = useState(false);
+  const [showAllBrands, setShowAllBrands] = useState(false);
+  const curatedBrands = ["apple", "samsung", "google", "xiaomi", "oneplus", "sony", "motorola", "huawei"];
+  const models = phoneBrands.find((item) => item.id === brand)?.models ?? [];
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      try {
+        const saved = JSON.parse(localStorage.getItem("mobilfix-device") ?? "{}") as { brand?: string; model?: string };
+        const savedBrand = phoneBrands.find((item) => item.id === saved.brand);
+        if (savedBrand) {
+          const savedModel = savedBrand.models.find((item) => item.name === saved.model);
+          setBrand(savedBrand.id);
+          setModel(savedModel?.name ?? "");
+        }
+      } catch {
+        localStorage.removeItem("mobilfix-device");
+      } finally {
+        setDevicePreferencesRestored(true);
+      }
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    if (!devicePreferencesRestored) return;
+    localStorage.setItem("mobilfix-device", JSON.stringify({ brand, model }));
+  }, [brand, model, devicePreferencesRestored]);
 
   return (
     <div className="min-h-screen bg-white">
@@ -36,7 +55,7 @@ export function HomeLanding() {
                 <h1 className="mt-3 font-heading text-4xl font-extrabold leading-tight sm:text-6xl">{t("heroChargingTitle")}</h1>
                 <a href={`/${locale}/products?category=chargers`} className="mt-8 inline-flex min-h-11 items-center rounded-full bg-brand-black px-5 font-bold text-white">{t("shopChargers")}</a>
               </div>
-              <Image src="/images/categories/charger.svg" alt="" width={560} height={560} priority className="absolute bottom-[-70px] right-[-40px] h-[420px] w-[420px] object-contain sm:right-0" />
+              <Image src="/images/categories/chargers.webp" alt={locale === "sv" ? "USB-C-laddningsprodukter" : "USB-C charging products"} width={560} height={560} priority className="absolute bottom-0 right-0 h-[85%] w-[48%] object-contain" />
             </article>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
               <article className="relative min-h-[172px] overflow-hidden rounded-2xl bg-brand-black p-6 text-white">
@@ -79,16 +98,19 @@ export function HomeLanding() {
             <div className="mt-5 grid gap-3 rounded-2xl bg-white p-5 md:grid-cols-3">
               <select value={brand} onChange={(event) => { setBrand(event.target.value); setModel(""); }} className="h-12 rounded-lg border border-zinc-300 px-3">
                 <option value="">1 · {locale === "sv" ? "Välj märke" : "Select brand"}</option>
-                {Object.keys(deviceModels).map((value) => <option key={value}>{value}</option>)}
+                {(showAllBrands ? phoneBrands : phoneBrands.filter((item) => curatedBrands.includes(item.id))).map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
               </select>
               <select value={model} onChange={(event) => setModel(event.target.value)} disabled={!brand} className="h-12 rounded-lg border border-zinc-300 px-3 disabled:bg-zinc-100">
                 <option value="">2 · {locale === "sv" ? "Välj modell" : "Select model"}</option>
-                {(deviceModels[brand] ?? []).map((value) => <option key={value}>{value}</option>)}
+                {models.map((item) => <option key={item.id} value={item.name}>{item.name}</option>)}
               </select>
               <a href={`/${locale}/products${model ? `?q=${encodeURIComponent(model)}` : ""}`} className={`grid h-12 place-items-center rounded-full font-bold text-white ${model ? "bg-brand-orange" : "pointer-events-none bg-zinc-300"}`}>
                 3 · {locale === "sv" ? "Visa produkter" : "View products"}
               </a>
             </div>
+            <button type="button" onClick={() => setShowAllBrands((value) => !value)} className="mt-3 text-sm font-bold text-brand-orange underline">
+              {showAllBrands ? (locale === "sv" ? "Visa utvalda märken" : "Show curated brands") : (locale === "sv" ? "Visa alla märken" : "View all brands")}
+            </button>
           </div>
         </section>
 
@@ -116,24 +138,6 @@ export function HomeLanding() {
           </div>
         </section>
       </main>
-      <footer className="bg-brand-black text-zinc-300">
-        <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8">
-          <BrandFooter locale={locale} />
-        </div>
-      </footer>
-    </div>
-  );
-}
-
-function BrandFooter({ locale }: { locale: "sv" | "en" }) {
-  return (
-    <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-      <p className="font-heading text-xl font-bold text-white">MobilFix Pro</p>
-      <nav className="flex flex-wrap gap-5 text-sm">
-        <a href={`/${locale}/products`}>{locale === "sv" ? "Produkter" : "Products"}</a>
-        <a href={`/${locale}/repairs`}>{locale === "sv" ? "Reparation" : "Repairs"}</a>
-      </nav>
-      <p className="text-sm">Borlänge, Sweden</p>
     </div>
   );
 }

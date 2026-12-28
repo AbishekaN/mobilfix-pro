@@ -12,7 +12,21 @@ export const categories: { slug: string; name: LocaleText; image: string }[] = [
 ];
 
 const text = (sv: string, en: string): LocaleText => ({ sv, en });
-const imageFor = (category: string) => `/images/categories/${category}.svg`;
+const categoryImages: Record<string, string> = {
+  "phone-cases": "/images/categories/phone-cases.webp",
+  "screen-protectors": "/images/categories/screen-protectors.webp",
+  chargers: "/images/categories/chargers.webp",
+  cables: "/images/categories/cables.webp",
+  batteries: "/images/categories/batteries.webp",
+  displays: "/images/categories/displays.webp",
+  "power-banks": "/images/categories/power-banks.webp",
+  audio: "/images/categories/earbuds.webp",
+  "wireless-charging": "/images/categories/wireless.svg",
+  "spare-parts": "/images/categories/spare.svg",
+  "repair-tools": "/images/categories/tools.svg",
+  "car-accessories": "/images/categories/car.svg",
+};
+const imageFor = (category: string) => categoryImages[category] ?? "/images/categories/protection.svg";
 
 const fixtures: Array<{
   slug: string; name: LocaleText; description: LocaleText; brand: string; category: string;
@@ -50,7 +64,7 @@ export const products: Product[] = fixtures.map((item, index) => ({
   sku: `DEV-${String(index + 1).padStart(3, "0")}`,
   name: item.name,
   description: item.description,
-  brand: item.brand,
+  brand: ["MobilFix", "Component Sample", "Repair Sample"].includes(item.brand) ? "" : item.brand,
   category: item.category,
   priceMinor: item.priceMinor,
   currency: "SEK",

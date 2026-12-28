@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { products } from "@/data/catalogue";
 
 export type CartLine = { productId: string; variantId: string; quantity: number };
 
@@ -11,6 +12,7 @@ type StoreContextValue = {
   removeFromCart: (productId: string, variantId: string) => void;
   setCartQuantity: (productId: string, variantId: string, quantity: number) => void;
   toggleWishlist: (productId: string) => void;
+  clearCart: () => void;
 };
 
 const StoreContext = createContext<StoreContextValue | null>(null);
@@ -27,8 +29,18 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           cart?: CartLine[];
           wishlist?: string[];
         };
-        setCart(Array.isArray(saved.cart) ? saved.cart : []);
-        setWishlist(Array.isArray(saved.wishlist) ? saved.wishlist : []);
+        const validCart = Array.isArray(saved.cart)
+          ? saved.cart.filter((line): line is CartLine => {
+              if (!line || typeof line.productId !== "string" || typeof line.variantId !== "string" || !Number.isInteger(line.quantity) || line.quantity < 1) return false;
+              const product = products.find((item) => item.id === line.productId);
+              return Boolean(product?.variants.some((variant) => variant.id === line.variantId));
+            }).map((line) => ({ ...line, quantity: Math.min(line.quantity, 99) }))
+          : [];
+        const validWishlist = Array.isArray(saved.wishlist)
+          ? [...new Set(saved.wishlist.filter((id): id is string => typeof id === "string" && products.some((product) => product.id === id)))]
+          : [];
+        setCart(validCart);
+        setWishlist(validWishlist);
       } catch {
         setCart([]);
         setWishlist([]);
@@ -64,6 +76,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     },
     toggleWishlist(productId) {
       setWishlist((ids) => ids.includes(productId) ? ids.filter((id) => id !== productId) : [...ids, productId]);
+    },
+    clearCart() {
+      setCart([]);
     },
   }), [cart, wishlist]);
 
