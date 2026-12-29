@@ -1,8 +1,10 @@
-import createMiddleware from "next-intl/middleware";
-import { routing } from "./src/i18n/routing";
+import type { NextRequest } from "next/server";
+import { updateSession } from "./src/lib/supabase/proxy";
 
-export default createMiddleware(routing);
+export async function proxy(request: NextRequest) {
+  return updateSession(request);
+}
 
 export const config = {
-  matcher: ["/", "/(sv|en)/:path*"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)"],
 };

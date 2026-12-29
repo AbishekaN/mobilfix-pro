@@ -10,6 +10,7 @@ import { BrandLogo } from "./brand-logo";
 import { LanguageSwitcher } from "./language-switcher";
 import { useStore } from "@/features/cart/store-provider";
 import { products } from "@/data/catalogue";
+import { AccountMenu } from "@/components/auth/account-menu";
 
 function HeaderContent() {
   const locale = useLocale() as "sv" | "en";
@@ -71,6 +72,7 @@ function HeaderContent() {
             </form>
             <div className="flex items-center justify-end gap-1">
               <div className="hidden xl:block"><LanguageSwitcher /></div>
+              <AccountMenu />
               <button type="button" aria-label={t("wishlist")} onClick={() => router.push("/wishlist")} className="relative grid h-11 w-11 place-items-center">
                 <Heart />
                 {wishlist.length > 0 && <span className="absolute right-0 top-0 rounded-full bg-brand-orange px-1.5 text-xs text-white">{wishlist.length}</span>}
